@@ -1,0 +1,9 @@
+# Исследовательская попытка извлечения FSM из искусственного примера.
+# Параметры и результат зависят от проходов оптимизации Yosys.
+# Запускать из каталога labs/04-fsm-analysis.
+read_verilog -sv examples/vulnerable_fsm_observable.sv
+prep -top vulnerable_fsm
+fsm_detect
+fsm_extract
+# Выход в формате KISS2, не DOT.
+fsm_export -o demo_fsm.kiss2

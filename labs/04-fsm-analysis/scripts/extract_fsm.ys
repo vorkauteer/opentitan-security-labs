@@ -1,0 +1,11 @@
+# Исходная попытка извлечения FSM из OpenTitan uart_tx.
+# Запускать из каталога labs/04-fsm-analysis.
+# Стандартный Yosys может не распарсить uart_reg_pkg.sv.
+read_verilog -sv ../../../opentitan/hw/ip/uart/rtl/uart_reg_pkg.sv
+read_verilog -sv ../../../opentitan/hw/ip/uart/rtl/uart_tx.sv
+prep -top uart_tx
+fsm_detect
+fsm_extract
+opt
+# ВНИМАНИЕ: fsm_export записывает KISS2, а не Graphviz DOT.
+fsm_export -o uart_tx_fsm.kiss2

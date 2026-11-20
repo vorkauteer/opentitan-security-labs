@@ -1,0 +1,16 @@
+# Temporary / generated files
+*.vcd
+*.fst
+*.log
+*.tmp
+*.kiss2
+*.dot.png
+*.o
+*.a
+*.elf
+*.bin
+__pycache__/
+.cache/
+build/
+dist/
+# The curated source graphs and screenshots are tracked intentionally.

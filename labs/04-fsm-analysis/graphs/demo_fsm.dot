@@ -1,0 +1,24 @@
+digraph FSM {
+    rankdir=LR;
+    node [shape = circle, fontname="Helvetica"];
+    edge [fontname="Helvetica", fontsize=10];
+
+    INIT [label="INIT (3'd0)\nНачальное", color="green", penwidth=2];
+    S1 [label="S1 (3'd1)"];
+    S2 [label="S2 (3'd2)"];
+    S3 [label="S3 (3'd3)\nТУПИК (Deadlock)", color="purple", penwidth=2, style=filled, fillcolor="mistyrose"];
+    S5 [label="S5 (3'd5)\nВЗАИМОБЛОКИРОВКА", color="blue", penwidth=2, style=filled, fillcolor="aliceblue"];
+    S6 [label="S6 (3'd6)\nВЗАИМОБЛОКИРОВКА", color="blue", penwidth=2, style=filled, fillcolor="aliceblue"];
+
+    INIT -> S1;
+    S1 -> S2;
+    S2 -> S3 [label="ctl = 1"];
+    S2 -> S5 [label="ctl = 0"];
+
+    /* Тот самый мертвый переход, приводящий к тупику */
+    S3 -> S3 [label="ctl & !ctl\n(Ложно)", color="red"];
+
+    /* Замкнутый цикл (Livelock) */
+    S5 -> S6;
+    S6 -> S5;
+}
