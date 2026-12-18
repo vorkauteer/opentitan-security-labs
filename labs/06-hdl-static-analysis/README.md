@@ -392,7 +392,7 @@ int main(int argc, char* argv[]) {
 }
 ```
 
-Позже CLI был расширен режимом `-f <filelist>`, чтобы передавать Slang не один файл, а подготовленный список RTL-исходников. 
+Позже CLI был расширен режимом `-f <filelist>`, чтобы передавать Slang не один файл, а подготовленный список RTL-исходников.
 
 #### `SlangFrontend`
 
@@ -410,7 +410,7 @@ private:
 };
 ```
 
-Реализация основного метода 
+Реализация основного метода
 
 ```cpp
 bool SlangFrontend::compile(const std::vector<std::string>& files) {
